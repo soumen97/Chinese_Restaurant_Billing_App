@@ -8,6 +8,7 @@ import Cart from './Cart';
 interface DashboardProps {
   onLogout: () => void;
   user: string;
+  onSale: (cartItems: CartItem[], total: number) => void;
 }
 
 const initialMenu: FoodItem[] = [
@@ -62,7 +63,7 @@ const initialMenu: FoodItem[] = [
   },
 ];
 
-const Dashboard: React.FC<DashboardProps> = ({ onLogout, user }) => {
+const Dashboard: React.FC<DashboardProps> = ({ onLogout, user, onSale }) => {
   const [menuItems, setMenuItems] = useState<FoodItem[]>(initialMenu);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -204,6 +205,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onLogout, user }) => {
               cartItems={cartItems}
               onUpdateQuantity={handleUpdateQuantity}
               onRemoveFromCart={handleRemoveFromCart}
+              onSale={onSale}
             />
           </div>
         </div>

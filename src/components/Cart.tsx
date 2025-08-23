@@ -7,9 +7,10 @@ interface CartProps {
   cartItems: CartItem[];
   onUpdateQuantity: (id: string, quantity: number) => void;
   onRemoveFromCart: (id: string) => void;
+  onSale: (cartItems: CartItem[], total: number) => void;
 }
 
-const Cart: React.FC<CartProps> = ({ cartItems, onUpdateQuantity, onRemoveFromCart }) => {
+const Cart: React.FC<CartProps> = ({ cartItems, onUpdateQuantity, onRemoveFromCart, onSale }) => {
   const [isPrinterConnected, setIsPrinterConnected] = React.useState(false);
   const [isConnecting, setIsConnecting] = React.useState(false);
   const [isPrinting, setIsPrinting] = React.useState(false);
@@ -69,6 +70,8 @@ const Cart: React.FC<CartProps> = ({ cartItems, onUpdateQuantity, onRemoveFromCa
 
       const success = await thermalPrinter.printReceipt(printData);
       if (success) {
+        // Record the sale
+        onSale(cartItems, grandTotal);
         alert('Bill printed successfully!');
       } else {
         alert('Failed to print bill. Please check printer connection.');

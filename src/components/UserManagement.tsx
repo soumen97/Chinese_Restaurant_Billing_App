@@ -21,6 +21,8 @@ const UserManagement: React.FC<UserManagementProps> = ({
     username: '',
     password: '',
     role: 'owner' as 'owner' | 'superadmin',
+    shopCategory: 'food' as 'food' | 'retail' | 'service' | 'other',
+    shopName: '',
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -41,6 +43,8 @@ const UserManagement: React.FC<UserManagementProps> = ({
       username: user.username,
       password: user.password,
       role: user.role,
+      shopCategory: user.shopCategory,
+      shopName: user.shopName,
     });
     setIsFormOpen(true);
   };
@@ -57,6 +61,8 @@ const UserManagement: React.FC<UserManagementProps> = ({
       username: '',
       password: '',
       role: 'owner',
+      shopCategory: 'food',
+      shopName: '',
     });
     setIsFormOpen(true);
   };
@@ -68,6 +74,8 @@ const UserManagement: React.FC<UserManagementProps> = ({
       username: '',
       password: '',
       role: 'owner',
+      shopCategory: 'food',
+      shopName: '',
     });
   };
 
@@ -107,7 +115,16 @@ const UserManagement: React.FC<UserManagementProps> = ({
                 </div>
                 <div>
                   <h3 className="font-medium text-gray-800">{user.username}</h3>
+                  <p className="text-sm text-gray-600">{user.shopName}</p>
                   <div className="flex items-center gap-2 mt-1">
+                    <span className={`inline-flex items-center gap-1 px-2 py-1 text-xs rounded-full ${
+                      user.shopCategory === 'food' ? 'bg-orange-100 text-orange-700' :
+                      user.shopCategory === 'retail' ? 'bg-blue-100 text-blue-700' :
+                      user.shopCategory === 'service' ? 'bg-purple-100 text-purple-700' :
+                      'bg-gray-100 text-gray-700'
+                    }`}>
+                      {user.shopCategory.charAt(0).toUpperCase() + user.shopCategory.slice(1)} Shop
+                    </span>
                     <span className="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">
                       <Shield className="w-3 h-3" />
                       Owner
@@ -168,6 +185,37 @@ const UserManagement: React.FC<UserManagementProps> = ({
                   placeholder="Enter username"
                   required
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Shop Name *
+                </label>
+                <input
+                  type="text"
+                  value={formData.shopName}
+                  onChange={(e) => setFormData({ ...formData, shopName: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  placeholder="Enter shop name"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Shop Category *
+                </label>
+                <select
+                  value={formData.shopCategory}
+                  onChange={(e) => setFormData({ ...formData, shopCategory: e.target.value as 'food' | 'retail' | 'service' | 'other' })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  required
+                >
+                  <option value="food">Food Shop</option>
+                  <option value="retail">Retail Shop</option>
+                  <option value="service">Service Shop</option>
+                  <option value="other">Other Shop</option>
+                </select>
               </div>
 
               <div>
