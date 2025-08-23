@@ -37,7 +37,7 @@ const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-800">Super Admin Panel</h1>
-                <p className="text-sm text-gray-600">Golden Dragon Restaurant</p>
+                <p className="text-sm text-gray-600">Trinity Bill Software</p>
               </div>
             </div>
             

@@ -151,8 +151,8 @@ const Dashboard: React.FC<DashboardProps> = ({ onLogout, user }) => {
                 <ChefHat className="w-6 h-6 text-red-600" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-800">Golden Dragon</h1>
-                <p className="text-sm text-gray-600">Chinese Restaurant</p>
+                <h1 className="text-xl font-bold text-gray-800">Trinity Bill Software</h1>
+                <p className="text-sm text-gray-600">Restaurant Billing System</p>
               </div>
             </div>
             
