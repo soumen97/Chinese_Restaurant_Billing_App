@@ -83,8 +83,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, error }) => {
               <div className="bg-gray-50 rounded-lg p-4">
                 <p className="text-sm text-gray-600 text-center">
                   <strong>Demo Credentials:</strong><br />
-                  Username: <code className="bg-white px-2 py-1 rounded">admin</code><br />
-                  Password: <code className="bg-white px-2 py-1 rounded">admin</code>
+                  <strong>Owner:</strong> admin / admin<br />
+                  <strong>Super Admin:</strong> superadmin / superadmin123
                 </p>
               </div>
             </div>

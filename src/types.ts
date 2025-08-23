@@ -13,4 +13,13 @@ export interface CartItem extends FoodItem {
 export interface User {
   username: string;
   isAuthenticated: boolean;
+  role: 'superadmin' | 'owner';
+}
+
+export interface UserAccount {
+  id: string;
+  username: string;
+  password: string;
+  role: 'superadmin' | 'owner';
+  createdAt: string;
 }
